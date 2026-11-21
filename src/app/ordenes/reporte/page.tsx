@@ -982,7 +982,7 @@ export default function ReporteOTPage() {
                             >
                               Ver detalle →
                             </button>
-                            {ot.estado === "en_proceso" && esSup && (
+                            {(ot.estado === "en_proceso" || ot.estado === "borrador") && esSup && (
                               <button
                                 onClick={async (e) => {
                                   e.stopPropagation();
@@ -1085,8 +1085,10 @@ export default function ReporteOTPage() {
   const bloqueoCierreSemanal = ot.origenPlan && !estaEnVentanaCierreSemanal({
     semanaOT: getWeekNumber(new Date(ot.fecha)), anioOT: new Date(ot.fecha).getFullYear(),
     semanaActual: getWeekNumber(now), anioActual: now.getFullYear(),
-  }) && !esAdmin;
-  const canSendToReview = enEstadoTecnico && (esAdmin || (esTecnico && esOtPropia)) && !bloqueoCierreSemanal;
+  }) && !esAdmin && !esSup;
+  // El supervisor también puede enviar a revisión una OT en borrador/corrección (p. ej. si el
+  // técnico no la ve por diferencia de nombre en el roster); antes solo podía hacerlo desde "en_proceso".
+  const canSendToReview = enEstadoTecnico && (esAdmin || esSup || (esTecnico && esOtPropia)) && !bloqueoCierreSemanal;
 
   // Formulario de supervisión: solo supervisores/admins, cuando la OT está en pendiente_revision
   const showSupForm = esSup && ot.estado === "pendiente_revision";
