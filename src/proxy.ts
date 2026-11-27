@@ -12,10 +12,12 @@ const PUBLIC_API = [
   "/api/auth/me",         // valida la propia sesión (responde 401 si no hay)
   "/api/health",
   "/api/admin",
+  "/api/qr",              // imagen PNG del QR (la usan los stickers y la página pública)
 ];
 
 // Páginas públicas (sin sesión)
-const PUBLIC_PAGES = ["/", "/login"];
+// /pub/* = verificación pública de certificados (destino de los QR de los stickers)
+const PUBLIC_PAGES = ["/", "/login", "/pub"];
 
 async function isValidSession(token: string | undefined): Promise<boolean> {
   if (!token) return false;
